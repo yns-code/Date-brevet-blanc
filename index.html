@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entraînement : dates d'histoire</title>
+<style>
+:root{
+  --bg:#f4f6fb; --card:#fff; --ink:#1b2333; --muted:#5d6779; --line:#e3e7f0;
+  --pri:#2f5bea; --pri-d:#1f45c4;
+  --ok:#138a4b; --ok-bg:#e7f6ee;
+  --cons:#9a5b00; --cons-bg:#fff4e0;
+  --rev:#c62828; --rev-bg:#fdeaea;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.wrap{max-width:820px;margin:0 auto;padding:16px}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:1.2rem;margin:0}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;font:inherit;min-height:40px}
+.tab[aria-current="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+main .wrap{padding-top:24px;padding-bottom:56px}
+h2{font-size:1.4rem;margin:0 0 6px}
+p.lead{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-align:left;font:inherit;color:inherit;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:transform .08s,box-shadow .15s;min-height:88px}
+.card:hover{box-shadow:0 4px 14px rgba(20,40,90,.10);transform:translateY(-1px)}
+.card strong{display:block;font-size:1.05rem;margin-bottom:4px}
+.card span{color:var(--muted);font-size:.92rem}
+.back{background:none;border:none;color:var(--pri);font:inherit;cursor:pointer;padding:6px 0;margin-bottom:12px;min-height:40px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.label{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.prompt{font-size:1.35rem;font-weight:650;margin:6px 0 4px;line-height:1.3}
+.hint{color:var(--muted);font-size:.95rem;margin:0 0 16px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 18px}
+.bar>div{height:100%;background:var(--pri);transition:width .3s}
+form.answer{display:flex;gap:10px;flex-wrap:wrap}
+input[type=text]{flex:1 1 240px;font:inherit;font-size:1rem;padding:12px 14px;border:1px solid #c9d1e0;border-radius:10px;min-height:48px;background:#fff;color:var(--ink)}
+input[type=text]:focus{outline:3px solid #bcd0ff;border-color:var(--pri)}
+input[readonly]{background:#f3f5f9}
+.btn{font:inherit;font-weight:600;border:none;border-radius:10px;padding:12px 18px;min-height:48px;cursor:pointer;background:var(--pri);color:#fff}
+.btn:hover{background:var(--pri-d)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid #c9d1e0}
+.btn.ghost:hover{background:#f3f5f9}
+.btn:focus-visible,.card:focus-visible,.tab:focus-visible,.back:focus-visible{outline:3px solid #bcd0ff;outline-offset:2px}
+.fb{margin-top:16px;padding:14px 16px;border-radius:10px;border-left:5px solid;font-size:.98rem}
+.fb.ok{background:var(--ok-bg);border-color:var(--ok)}
+.fb.cons{background:var(--cons-bg);border-color:var(--cons)}
+.fb.rev{background:var(--rev-bg);border-color:var(--rev)}
+.fb b{display:block;margin-bottom:2px}
+.fb .evs{color:var(--muted);font-size:.9rem;margin-top:8px}
+.actions{margin-top:16px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.score{font-size:2.2rem;font-weight:700;margin:4px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.stat{border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.5rem}
+.stat.ok{background:var(--ok-bg);color:var(--ok)}
+.stat.cons{background:var(--cons-bg);color:var(--cons)}
+.stat.rev{background:var(--rev-bg);color:var(--rev)}
+ul.list{padding:0;list-style:none;margin:6px 0 0}
+ul.list li{padding:10px 0;border-top:1px solid var(--line)}
+ul.list small{display:block;color:var(--muted);font-size:.9rem}
+.sec{margin-top:28px}
+.sec h3{margin:0 0 6px;font-size:1.1rem}
+.sec h3 span{color:var(--muted);font-weight:400;font-size:.92rem}
+.row{display:grid;grid-template-columns:200px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.row .d{font-weight:650}
+.row .e{color:#2c3445}
+.muted{color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+@media (max-width:600px){
+  .row{grid-template-columns:1fr;gap:2px}
+  .stats{grid-template-columns:1fr 1fr 1fr}
+  .prompt{font-size:1.2rem}
+  .panel{padding:16px}
+  .actions{justify-content:stretch}
+  .actions .btn{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Entraînement : dates d'histoire</h1>
+    <nav>
+      <button class="tab" data-action="tab-ex" aria-current="true">Exercices</button>
+      <button class="tab" data-action="tab-list" aria-current="false">Liste des dates</button>
+    </nav>
+  </div>
+</header>
+<main><div class="wrap" id="app"></div></main>
+
+<script>
+"use strict";
+
+/* ============================================================
+   THÈMES
+   ============================================================ */
+const THEMES = {
+  wwi:  "Première Guerre mondiale",
+  ied:  "Entre-deux-guerres",
+  wwii: "Seconde Guerre mondiale",
+  all:  "Toutes les dates"
+};
+
+/* ============================================================
+   DONNÉES
+   it(id, thèmes, libellé affiché, dates acceptées, événement, mots-clés)
+   - dates acceptées : {y, yEnd?, m?, d?, dMax?} ; plusieurs possibles
+   - mots-clés : [nom, [variantes]] ; chaque groupe doit être trouvé
+   ============================================================ */
+function it(id, th, label, acc, ev, kw){ return {id, th, label, acc, ev, kw}; }
+
+const ITEMS = [
+  /* ---------- PREMIÈRE GUERRE MONDIALE ---------- */
+  it("W1",["wwi"],"6 au 13 septembre 1914",[{y:1914,m:9,d:6,dMax:13}],"Bataille de la Marne",
+     [["la bataille de la Marne",["marne"]]]),
+  it("W2",["wwi"],"21 février 1916",[{y:1916,m:2,d:21}],"Début de la bataille de Verdun",
+     [["Verdun",["verdun"]]]),
+  it("W3",["wwi"],"Février à décembre 1916",[{y:1916,m:2},{y:1916,m:12}],"Bataille de Verdun, combats très violents",
+     [["Verdun",["verdun"]]]),
+  it("W4",["wwi"],"Décembre 1916",[{y:1916,m:12}],"Contre-attaques françaises à Verdun",
+     [["Verdun",["verdun"]],["le recul des Allemands",["contre","recul","reculer","repli"]]]),
+  it("W5",["wwi"],"Juillet 1916",[{y:1916,m:7},{y:1916,m:12}],"Bataille de la Somme",
+     [["la Somme",["somme"]]]),
+  it("W6",["wwi"],"Avril 1915",[{y:1915,m:4}],"Génocide des Arméniens (Empire ottoman)",
+     [["les Arméniens",["armen"]],["un génocide ou des massacres",["genocide","massacre","deport","extermin"]]]),
+  it("W7",["wwi"],"Dès 1914",[{y:1914}],"Marie Curie crée les « Petites Curies » (ambulances radiologiques)",
+     [["les Petites Curies",["petite"]],["les ambulances radiologiques",["ambulance","radiolog"]]]),
+  it("W8",["wwi"],"1903",[{y:1903}],"Un prix Nobel de Marie Curie",
+     [["un prix Nobel",["nobel"]]]),
+  it("W9",["wwi"],"1911",[{y:1911}],"Un prix Nobel de Marie Curie (le second)",
+     [["un prix Nobel",["nobel"]]]),
+  it("W10",["wwi","ied"],"11 novembre 1918",[{y:1918,m:11,d:11}],"Armistice : fin des combats",
+     [["l'armistice ou la fin des combats",["armistice","fin des combats","fin de la guerre","cessez le feu"]]]),
+  it("W11",["wwi"],"28 juin 1914",[{y:1914,m:6,d:28}],"Assassinat de l'héritier austro-hongrois François-Ferdinand et de son épouse à Sarajevo",
+     [["l'héritier François-Ferdinand",["ferdinand","archiduc","heritier"]],["un assassinat ou un attentat",["assassin","attentat","sarajevo"]]]),
+  it("W12",["wwi"],"28 juillet 1914",[{y:1914,m:7,d:28}],"L'Autriche-Hongrie déclare la guerre à la Serbie",
+     [["l'Autriche-Hongrie",["autriche"]],["la Serbie",["serbie"]]]),
+  it("W13",["wwi"],"1er août 1914",[{y:1914,m:8,d:1}],"L'Allemagne déclare la guerre à la Russie",
+     [["l'Allemagne",["allemagne"]],["la Russie",["russie"]]]),
+  it("W14",["wwi"],"3 août 1914",[{y:1914,m:8,d:3}],"L'Allemagne déclare la guerre à la France",
+     [["l'Allemagne",["allemagne"]],["la France",["france"]]]),
+  it("W15",["wwi"],"4 août 1914",[{y:1914,m:8,d:4}],"Le Royaume-Uni entre en guerre contre l'Allemagne",
+     [["le Royaume-Uni",["royaume","angleterre"]],["l'Allemagne",["allemagne"]]]),
+  it("W16",["wwi"],"1904",[{y:1904}],"Le Royaume-Uni rejoint la Triple-Entente",
+     [["le Royaume-Uni",["royaume","angleterre"]],["la Triple-Entente",["entente"]]]),
+  it("W17",["wwi"],"1892-1893",[{y:1892,yEnd:1893}],"Alliance entre la France et la Russie",
+     [["la France",["france"]],["la Russie",["russie"]]]),
+  it("W18",["wwi"],"1915",[{y:1915}],"L'Italie change de camp et rejoint la Triple-Entente",
+     [["l'Italie",["italie"]],["la Triple-Entente",["entente"]]]),
+  it("W19",["wwi"],"1917",[{y:1917}],"Les États-Unis entrent en guerre",
+     [["les États-Unis",["etats","americ","usa"]],["l'entrée en guerre",["entr","guerre"]]]),
+  it("W20",["wwi"],"1917",[{y:1917}],"La Russie quitte la guerre",
+     [["la Russie",["russie"]],["sa sortie de la guerre",["quit","sort","retir","paix"]]]),
+  it("W21",["wwi"],"1914-1918",[{y:1914,yEnd:1918}],"Première Guerre mondiale",
+     [["« Première »",["premiere","1ere","1 ere"]],["« guerre mondiale »",["guerre"]]]),
+  it("W22",["wwi","ied"],"28 juin 1919",[{y:1919,m:6,d:28}],"Traité de Versailles : l'Allemagne jugée seule responsable",
+     [["le traité de Versailles",["versailles"]]]),
+  it("W23",["wwi"],"1919",[{y:1919}],"Création de la SDN (Société des Nations)",
+     [["la SDN",["sdn","societe des nations"]]]),
+
+  /* ---------- ENTRE-DEUX-GUERRES ---------- */
+  it("E1",["ied"],"Février 1917",[{y:1917,m:2}],"Première révolution russe : chute du tsar Nicolas II",
+     [["une révolution",["revolution"]],["la chute du tsar",["tsar","chute","nicolas"]]]),
+  it("E2",["ied"],"Octobre 1917",[{y:1917,m:10}],"Révolution d'Octobre : les bolcheviks prennent le pouvoir",
+     [["Lénine ou les bolcheviks",["lenine","bolchev"]],["la prise du pouvoir",["pouvoir","prise","revolution"]]]),
+  it("E3",["ied"],"1922",[{y:1922}],"Création de l'URSS",
+     [["l'URSS",["urss","sovietique"]]]),
+  it("E4",["ied"],"1923",[{y:1923}],"Putsch raté d'Hitler, puis Mein Kampf écrit en prison",
+     [["le putsch raté",["putsch","coup"]],["Mein Kampf",["kampf"]]]),
+  it("E5",["ied"],"1924",[{y:1924}],"Mort de Lénine : Staline prend le pouvoir",
+     [["la mort de Lénine",["mort","decede","meurt"]],["Staline",["staline"]]]),
+  it("E6",["ied"],"1929",[{y:1929}],"Krach de Wall Street : début de la crise économique mondiale",
+     [["le krach ou la crise",["krach","crise"]],["Wall Street ou les États-Unis",["wall street","etats","americ","new york"]]]),
+  it("E7",["ied"],"1929",[{y:1929}],"En Allemagne : chômage massif et montée du parti nazi (NSDAP)",
+     [["le chômage ou la crise",["chomage","crise"]],["le parti nazi",["nazi","nsdap"]]]),
+  it("E8",["ied"],"30 janvier 1933",[{y:1933,m:1,d:30}],"Hitler est nommé chancelier en Allemagne",
+     [["Hitler",["hitler"]],["la fonction de chancelier",["chancel","chef du gouvernement","premier ministre","nomme"]]]),
+  it("E9",["ied"],"Années 1930",[{y:1930,yEnd:1939}],"La crise économique touche la France : chômage et misère",
+     [["la crise",["crise"]],["la France",["france"]]]),
+  it("E10",["ied"],"Mai 1936",[{y:1936,m:5}],"Victoire du Front populaire aux élections législatives",
+     [["le Front populaire",["front populaire"]],["la victoire électorale",["election","victoire","gagn","remport"]]]),
+  it("E11",["ied"],"7 juin 1936",[{y:1936,m:6,d:7}],"Accords de Matignon (semaine de travail, congés payés…)",
+     [["les accords de Matignon",["matignon"]]]),
+  it("E12",["ied"],"9 novembre 1938",[{y:1938,m:11,d:9}],"Nuit de Cristal : pogrom antisémite en Allemagne nazie",
+     [["la Nuit de Cristal",["cristal"]],["l'Allemagne nazie ou un pogrom",["allemagne","nazi","pogrom","antisem","juif"]]]),
+
+  /* ---------- SECONDE GUERRE MONDIALE ---------- */
+  it("S1",["wwii"],"Juin 1933",[{y:1933,m:6}],"Pacte à Quatre pour maintenir la paix",
+     [["le Pacte à Quatre",["pacte"]],["les quatre puissances",["quatre","4"]]]),
+  it("S2",["wwii"],"Octobre 1933",[{y:1933,m:10}],"L'Allemagne quitte la SDN",
+     [["le retrait de l'Allemagne",["quitt","retir","sort"]],["la SDN",["sdn","societe des nations"]]]),
+  it("S3",["wwii"],"Janvier 1934",[{y:1934,m:1}],"Pacte de non-agression entre l'Allemagne et la Pologne",
+     [["le non-agression",["non agression"]],["la Pologne",["pologne"]]]),
+  it("S4",["wwii"],"1935",[{y:1935}],"Rétablissement du service militaire en Allemagne, puis alliance avec l'Italie",
+     [["le service militaire rétabli",["service militaire","conscription","retabl","rearm"]],["l'alliance avec l'Italie",["italie"]]]),
+  it("S5",["wwii"],"1936",[{y:1936}],"Remilitarisation de la Rhénanie et service militaire porté à 2 ans",
+     [["la Rhénanie ou le Rhin",["rhenanie","rhin"]],["la remilitarisation",["remilit","militar","armee","arme"]]]),
+  it("S6",["wwii"],"1938",[{y:1938}],"Anschluss (annexion de l'Autriche), puis annexion des Sudètes",
+     [["l'Autriche ou l'Anschluss",["autriche","anschluss"]],["les Sudètes ou Munich",["sudet","munich"]]]),
+  it("S7",["wwii"],"Mars 1939",[{y:1939,m:3}],"Annexion de la Tchécoslovaquie (Bohême-Moravie)",
+     [["la Tchécoslovaquie",["tchecoslovaq","tchec"]]]),
+  it("S8",["wwii"],"Mai 1939",[{y:1939,m:5}],"Pacte d'Acier entre l'Allemagne, l'Italie et le Japon",
+     [["le Pacte d'Acier",["acier"]]]),
+  it("S9",["wwii"],"Août 1939",[{y:1939,m:8}],"Pacte germano-soviétique : partage de la Pologne",
+     [["le pacte germano-soviétique",["sovi","urss","russ","germano"]],["la Pologne",["pologne"]]]),
+  it("S10",["wwii"],"1er septembre 1939",[{y:1939,m:9,d:1}],"Invasion de la Pologne par l'Allemagne, début de la Seconde Guerre mondiale",
+     [["la Pologne",["pologne"]],["l'invasion",["invasion","attaqu","envah","attaque"]]]),
+  it("S11",["wwii"],"3 septembre 1939",[{y:1939,m:9,d:3}],"La France et le Royaume-Uni déclarent la guerre à l'Allemagne",
+     [["la déclaration de guerre",["declar","guerre"]],["la France",["france"]],["le Royaume-Uni",["royaume","angleterre","r u"]],["l'Allemagne",["allemagne"]]]),
+  it("S12",["wwii"],"Septembre 1939 → mai 1940",[{y:1939,m:9,d:3},{y:1940,m:5,d:10}],"Drôle de guerre : pas d'attaque entre la France et l'Allemagne",
+     [["la drôle de guerre",["drole"]],["l'absence d'attaque",["pas d","calme","attaque"]]]),
+  it("S13",["wwii"],"10 mai 1940",[{y:1940,m:5,d:10}],"L'Allemagne attaque la France",
+     [["l'Allemagne",["allemagne"]],["l'attaque de la France",["attaq","invasion","envah","offensive"]]]),
+  it("S14",["wwii"],"Mai-juin 1940",[{y:1940,m:5},{y:1940,m:6}],"Défaite rapide de la France face à l'Allemagne",
+     [["la défaite",["defait","battu","capitul","effondr"]],["la France",["france"]]]),
+  it("S15",["wwii"],"18 juin 1940",[{y:1940,m:6,d:18}],"Appel du général de Gaulle depuis Londres",
+     [["de Gaulle",["gaulle"]],["Londres ou l'appel",["londres","appel"]]]),
+  it("S16",["wwii"],"22 juin 1940",[{y:1940,m:6,d:22}],"Armistice franco-allemand : occupation de la France",
+     [["l'armistice",["armistice"]],["l'occupation",["occup"]]]),
+  it("S17",["wwii"],"24 octobre 1940",[{y:1940,m:10,d:24}],"Rencontre de Montoire entre Pétain et Hitler",
+     [["Montoire",["montoire"]],["Pétain et Hitler",["petain","hitler"]]]),
+  it("S18",["wwii"],"10 juillet 1940",[{y:1940,m:7,d:10}],"Fin de la IIIe République : Pétain obtient les pleins pouvoirs",
+     [["la fin de la IIIe République",["iii","3e","troisieme","fin de la republique"]],["Pétain ou Vichy",["petain","vichy","pouvoir"]]]),
+  it("S19",["wwii"],"1940",[{y:1940}],"Part du PIB français versée à l'Allemagne (collaboration économique)",
+     [["la collaboration économique",["collabor","economi","pib"]],["le versement à l'Allemagne",["allemagne","verse"]]]),
+  it("S20",["wwii"],"1940",[{y:1940}],"Production aéronautique fournie à l'Allemagne",
+     [["la production aéronautique",["aeronaut","avion"]],["l'Allemagne",["allemagne"]]]),
+  it("S21",["wwii"],"1940",[{y:1940}],"Le Japon rejoint l'Axe",
+     [["le Japon",["japon"]],["l'Axe",["axe"]]]),
+  it("S22",["wwii"],"1941",[{y:1941}],"L'URSS rejoint les Alliés",
+     [["l'URSS",["urss","sovi","russ"]],["les Alliés",["allie"]]]),
+  it("S23",["wwii"],"22 juin 1941",[{y:1941,m:6,d:22}],"Opération Barbarossa : attaque allemande contre l'URSS",
+     [["l'attaque contre l'URSS",["urss","sovi","russ","barbarossa"]],["l'Allemagne",["allemagne"]]]),
+  it("S24",["wwii"],"7 décembre 1941",[{y:1941,m:12,d:7}],"Attaque japonaise sur Pearl Harbor",
+     [["Pearl Harbor",["pearl","harbor"]],["l'entrée en guerre des États-Unis",["etats","americ","usa"]]]),
+  it("S25",["wwii"],"1942",[{y:1942}],"Fin des victoires de l'Axe : le tournant de la guerre",
+     [["les victoires de l'Axe",["axe","victoire"]],["le tournant",["tournant","fin"]]]),
+  it("S26",["wwii"],"6 août 1945",[{y:1945,m:8,d:6}],"Bombardement atomique d'Hiroshima",
+     [["Hiroshima",["hiroshima"]],["la bombe atomique",["atom","bomb"]]]),
+  it("S27",["wwii"],"9 août 1945",[{y:1945,m:8,d:9}],"Bombardement atomique de Nagasaki",
+     [["Nagasaki",["nagasaki"]],["la bombe atomique",["atom","bomb"]]]),
+  it("S28",["wwii"],"Août 1945",[{y:1945,m:8}],"Fin de la guerre : capitulation du Japon",
+     [["la fin de la guerre",["fin","capitul"]],["le Japon",["japon"]]]),
+  it("S29",["wwii"],"1939-1945",[{y:1939,yEnd:1945}],"Seconde Guerre mondiale",
+     [["« Seconde »",["seconde","deuxieme","2nde","2e"]],["« Guerre mondiale »",["guerre"]]]),
+  it("S30",["wwii"],"1940-1944",[{y:1940,yEnd:1944}],"Régime de Vichy, mis en place après la défaite",
+     [["le régime de Vichy",["vichy"]],["la collaboration",["collabor"]]]),
+  it("S31",["wwii"],"Juillet 1942",[{y:1942,m:7}],"Rafle du Vel' d'Hiv à Paris",
+     [["la rafle du Vel' d'Hiv",["rafle","vel d hiv","velodrome"]],["Paris ou les Juifs",["paris","juif"]]]),
+  it("S32",["wwii"],"À partir de 1942",[{y:1942}],"La popularité de Pétain s'inverse",
+     [["la popularité de Pétain",["petain","popular"]],["son déclin",["invers","baisse","declin","chute","recul"]]]),
+  it("S33",["wwii"],"1943",[{y:1943}],"Création du CNR (Conseil national de la Résistance)",
+     [["le CNR",["cnr","conseil national"]],["la Résistance",["resistance"]]]),
+  it("S34",["wwii"],"1943",[{y:1943}],"Collaboration économique : hausse de la part du PIB versée à l'Allemagne",
+     [["la collaboration économique",["collabor","economi","pib"]],["le versement à l'Allemagne",["allemagne","verse"]]]),
+  it("S35",["wwii"],"1943",[{y:1943}],"Production aéronautique entièrement fournie à l'Allemagne",
+     [["la production aéronautique",["aeronaut","avion"]],["l'Allemagne",["allemagne"]]]),
+  it("S36",["wwii"],"Juin 1941",[{y:1941,m:6}],"Exécutions massives de Juifs sur le front russe (Einsatzgruppen)",
+     [["les exécutions de Juifs",["execut","fusill","massacre"]],["le front russe",["russe","russ","einsatz","urss"]]]),
+  it("S37",["wwii"],"Janvier 1942",[{y:1942,m:1}],"Conférence de Wannsee : décision de la « solution finale »",
+     [["la conférence de Wannsee",["wannsee"]],["la solution finale",["solution finale","exterm"]]]),
+  it("S38",["wwii"],"1942",[{y:1942}],"Apogée de la politique d'extermination des Juifs",
+     [["l'extermination des Juifs",["exterm","genocid","shoah"]],["les Juifs",["juif"]]]),
+  it("S39",["wwii"],"1933",[{y:1933}],"Début des exclusions des Juifs (politique nazie)",
+     [["les exclusions",["exclu"]],["les Juifs",["juif"]]]),
+  it("S40",["wwii"],"1935",[{y:1935}],"Lois de Nuremberg : privation des droits des Juifs",
+     [["les lois de Nuremberg",["nuremberg"]],["les Juifs",["juif"]]]),
+  it("S41",["wwii"],"1939",[{y:1939}],"Transfert des Juifs du Reich vers la Pologne",
+     [["les Juifs",["juif"]],["le transfert ou la Pologne",["transfert","pologne","deport"]]])
+];
+
+/* ============================================================
+   OUTILS DE TEXTE ET DE DATES
+   ============================================================ */
+function norm(s){
+  return String(s || "").toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[’‘`´]/g, "'")
+    .replace(/[-–—_\/.,;:!?()«»"']/g, " ")
+    .replace(/\s+/g, " ").trim();
+}
+
+function monthOf(tok){
+  const M = [["janv",1],["fevr",2],["mars",3],["avr",4],["mai",5],["juin",6],
+             ["juil",7],["aout",8],["sept",9],["oct",10],["nov",11],["dec",12]];
+  for (const [p, n] of M){ if (tok.startsWith(p)) return n; }
+  return null;
+}
+
+// Lit une date écrite librement : « 3 septembre 1939 », « sept. 1939 », « 1939 », « 21/02/1916 »
+function parseDate(raw){
+  const toks = norm(raw).split(" ").filter(Boolean);
+  const years = toks.filter(t => /^(1[5-9]\d\d|20\d\d)$/.test(t)).map(Number);
+  let m = null;
+  for (const t of toks){ const mm = monthOf(t); if (mm){ m = mm; break; } }
+  const smalls = toks.filter(t => /^\d{1,2}(er)?$/.test(t)).map(t => parseInt(t, 10));
+  let d = null;
+  if (m === null && smalls.length >= 2){
+    d = smalls[0];
+    m = smalls[1] <= 12 ? smalls[1] : null;
+  } else if (smalls.length >= 1){
+    d = smalls[0];
+  }
+  if (d !== null && (d < 1 || d > 31)) d = null;
+  return {years, m, d};
+}
+
+// Note une date : renvoie un score (1, 0.5 ou 0) et la raison
+function scoreDate(acc, u){
+  const yEnd = acc.yEnd != null ? acc.yEnd : acc.y;
+  const hasYear = u.years.length > 0;
+  const yOk = u.years.some(Y => Y >= acc.y && Y <= yEnd);
+  if (!yOk){
+    if (!hasYear && acc.m != null && u.m === acc.m) return {s:0.5, why:"noYear"};
+    return {s:0, why:"year"};
+  }
+  if (acc.m == null) return {s:1, why:"ok"};
+  if (u.m == null) return {s:0.5, why:"partial"};
+  if (u.m !== acc.m) return {s:0.5, why:"month"};
+  if (acc.d == null) return {s:1, why:"ok"};
+  if (u.d == null) return {s:0.5, why:"partial"};
+  const dMax = acc.dMax != null ? acc.dMax : acc.d;
+  if (u.d < acc.d || u.d > dMax) return {s:0.5, why:"day"};
+  return {s:1, why:"ok"};
+}
+
+// Note un événement par mots-clés : tous les groupes trouvés = 1, au moins un = 0.5, aucun = 0
+function scoreText(item, raw){
+  const t = norm(raw);
+  if (!t) return {s:0, missing:item.kw.map(k => k[0])};
+  const flags = item.kw.map(([name, alts]) => alts.some(a => t.includes(norm(a))));
+  const got = flags.filter(Boolean).length;
+  const s = got === item.kw.length ? 1 : (got > 0 ? 0.5 : 0);
+  const missing = item.kw.filter((_, i) => !flags[i]).map(k => k[0]);
+  return {s, missing};
+}
+
+function shuffle(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function poolFor(theme){
+  return theme === "all" ? ITEMS : ITEMS.filter(i => i.th.includes(theme));
+}
+
+// Mode date → événement : une question par date (les dates identiques sont regroupées)
+// Mode événement → date : une question par événement
+function buildQuestions(theme, mode){
+  const pool = poolFor(theme);
+  if (mode === "date"){
+    const groups = new Map();
+    pool.forEach(i => {
+      if (!groups.has(i.label)) groups.set(i.label, []);
+      groups.get(i.label).push(i);
+    });
+    return shuffle([...groups.entries()].map(([label, items]) => ({type:"date", label, items})));
+  }
+  return shuffle(pool.map(i => ({type:"event", label:i.label, item:i})));
+}
+
+function evaluate(q, raw){
+  if (q.type === "date"){
+    let best = {s:-1, item:null, missing:[]};
+    q.items.forEach(i => {
+      const r = scoreText(i, raw);
+      if (r.s > best.s) best = {s:r.s, item:i, missing:r.missing};
+    });
+    return best;
+  }
+  if (!norm(raw)) return {s:0, why:"empty"};
+  const u = parseDate(raw);
+  let best = {s:-1, why:"year"};
+  q.item.acc.forEach(a => {
+    const r = scoreDate(a, u);
+    if (r.s > best.s) best = r;
+  });
+  return best;
+}
+
+function makeFeedback(q, ev){
+  if (q.type === "date"){
+    const evs = q.items.map(i => i.ev);
+    const evLine = (evs.length > 1 ? "Événements à cette date : " : "Événement attendu : ") + evs.join(" · ");
+    if (ev.s >= 1) return {cls:"ok", title:"Très bien.", text:"", evs:evLine};
+    if (ev.s >= 0.5) return {cls:"cons", title:"À consolider.", text:"Il manque : " + ev.missing.join(", ") + ".", evs:evLine};
+    return {cls:"rev", title:"À réviser.", text:"Ce n'est pas le bon événement pour cette date.", evs:evLine};
+  }
+  const L = q.label;
+  const fin = " Date attendue : " + L + ".";
+  switch (ev.why){
+    case "ok":      return {cls:"ok",  title:"Très bien.", text:fin.trim(), evs:""};
+    case "partial": return {cls:"cons", title:"À consolider.", text:"Tu n'as donné qu'une partie de la date." + fin, evs:""};
+    case "month":   return {cls:"cons", title:"À consolider.", text:"L'année est bonne, mais pas le mois." + fin, evs:""};
+    case "day":     return {cls:"cons", title:"À consolider.", text:"Le mois et l'année sont bons, mais pas le jour." + fin, evs:""};
+    case "noYear":  return {cls:"cons", title:"À consolider.", text:"Il manque l'année." + fin, evs:""};
+    case "year":    return {cls:"rev", title:"À réviser.", text:"L'année n'est pas la bonne." + fin, evs:""};
+    case "empty":   return {cls:"rev", title:"À réviser.", text:"Tu n'as rien écrit." + fin, evs:""};
+    default:        return {cls:"rev", title:"À réviser.", text:fin.trim(), evs:""};
+  }
+}
+
+function fmt(n){
+  return Number.isInteger(n) ? String(n) : n.toFixed(1).replace(".", ",");
+}
+
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function sortKey(i){
+  const a = i.acc[0];
+  return a.y * 10000 + (a.m || 0) * 100 + (a.d || 0);
+}
+
+/* ============================================================
+   ÉTAT ET AFFICHAGE
+   ============================================================ */
+let st = {
+  tab: "ex",          // "ex" ou "list"
+  view: "home",       // home | mode | quiz | summary
+  theme: null,
+  mode: null,
+  qs: [],
+  idx: 0,
+  results: [],
+  answered: null
+};
+
+function startQuiz(theme, mode, qs){
+  st.theme = theme;
+  st.mode = mode;
+  st.qs = qs || buildQuestions(theme, mode);
+  st.idx = 0;
+  st.results = [];
+  st.answered = null;
+  st.view = "quiz";
+  render();
+}
+
+function renderHome(){
+  return `
+    <h2>Choisis un exercice</h2>
+    <p class="lead">Trois thèmes, plus un exercice qui mélange toutes les dates.</p>
+    <div class="grid">
+      ${["wwi","ied","wwii","all"].map(k => `
+        <button class="card" data-action="theme" data-theme="${k}">
+          <strong>${THEMES[k]}</strong>
+          <span>${poolFor(k).length} dates</span>
+        </button>`).join("")}
+    </div>`;
+}
+
+function renderMode(){
+  const pool = poolFor(st.theme);
+  const nDate = new Set(pool.map(i => i.label)).size;
+  const nEvent = pool.length;
+  return `
+    <button class="back" data-action="home">← Retour aux thèmes</button>
+    <h2>${THEMES[st.theme]}</h2>
+    <p class="lead">Choisis le sens de l'exercice.</p>
+    <div class="grid">
+      <button class="card" data-action="mode" data-mode="date">
+        <strong>Date → événement</strong>
+        <span>Je vois la date, je décris ce qui s'est passé. (${nDate} questions)</span>
+      </button>
+      <button class="card" data-action="mode" data-mode="event">
+        <strong>Événement → date</strong>
+        <span>Je vois l'événement, j'écris la date. (${nEvent} questions)</span>
+      </button>
+    </div>`;
+}
+
+function renderQuiz(){
+  const total = st.qs.length;
+  const q = st.qs[st.idx];
+  const ans = st.answered;
+  const pct = Math.round((st.idx + (ans ? 1 : 0)) / total * 100);
+  const isDate = q.type === "date";
+  const prompt = isDate ? q.label : q.item.ev;
+  const kicker = isDate ? "Date" : "Événement";
+  const question = isDate ? "Quel événement correspond à cette date ?" : "Quelle est la date ?";
+  const hint = isDate
+    ? "Décris l'événement avec tes mots : pas besoin de phrase exacte."
+    : "Écris la date comme tu veux : « 3 septembre 1939 », « septembre 1939 » ou « 1939 ».";
+
+  let fb = "";
+  if (ans){
+    const f = ans.feedback;
+    fb = `
+      <div class="fb ${f.cls}" role="status">
+        <b>${esc(f.title)}</b>
+        ${f.text ? `<div>${esc(f.text)}</div>` : ""}
+        ${f.evs ? `<div class="evs">${esc(f.evs)}</div>` : ""}
+      </div>
+      <div class="actions">
+        <button class="btn" id="next-btn" data-action="next">
+          ${st.idx + 1 >= total ? "Voir mon résumé" : "Question suivante"}
+        </button>
+      </div>`;
+  }
+
+  return `
+    <button class="back" data-action="mode-back">← Quitter cet exercice</button>
+    <div class="panel">
+      <div class="label">Question ${st.idx + 1} / ${total} · ${THEMES[st.theme]}</div>
+      <div class="bar" aria-hidden="true"><div style="width:${pct}%"></div></div>
+      <div class="label">${kicker}</div>
+      <div class="prompt">${esc(prompt)}</div>
+      <p class="hint">${question} ${hint}</p>
+      <form class="answer" id="answer-form" autocomplete="off">
+        <input type="text" id="ans" aria-label="Ta réponse"
+          ${ans ? "readonly" : ""}
+          value="${esc(ans ? ans.raw : "")}"
+          placeholder="${isDate ? "Ta réponse…" : "Ta date…"}">
+        ${ans ? "" : `<button class="btn" type="submit">Valider</button>`}
+      </form>
+      ${fb}
+    </div>`;
+}
+
+function describeResult(r){
+  const q = r.q;
+  if (q.type === "date"){
+    return esc(q.label) + " : " + esc(q.items.map(i => i.ev).join(" · "));
+  }
+  return esc(q.item.ev) + " : " + esc(q.label);
+}
+
+function renderSummary(){
+  const n = st.results.length;
+  const pts = st.results.reduce((a, r) => a + r.s, 0);
+  const ok = st.results.filter(r => r.s >= 1);
+  const cons = st.results.filter(r => r.s === 0.5);
+  const rev = st.results.filter(r => r.s === 0);
+  const toRedo = st.results.filter(r => r.s < 1);
+  const pct = n ? Math.round(pts / n * 100) : 0;
+
+  const listOf = arr => arr.length
+    ? `<ul class="list">${arr.map(r => `<li>${describeResult(r)}<small>Ta réponse : ${esc(r.raw) || "—"}</small></li>`).join("")}</ul>`
+    : `<p class="muted">Aucun.</p>`;
+
+  return `
+    <h2>Résumé</h2>
+    <p class="lead">${THEMES[st.theme]} · ${st.mode === "date" ? "Date → événement" : "Événement → date"}</p>
+    <div class="panel">
+      <div class="label">Score</div>
+      <div class="score">${fmt(pts)} / ${n} point${n > 1 ? "s" : ""} (${pct} %)</div>
+      <div class="stats">
+        <div class="stat ok"><b>${ok.length}</b>Très bien</div>
+        <div class="stat cons"><b>${cons.length}</b>À consolider</div>
+        <div class="stat rev"><b>${rev.length}</b>À réviser</div>
+      </div>
+      <p class="muted" style="margin:0">Barème : très bien = 1 point · à consolider = 0,5 point · à réviser = 0 point.</p>
+
+      <div class="sec" style="margin-top:20px">
+        <h3>À consolider <span>(${cons.length})</span></h3>
+        ${listOf(cons)}
+      </div>
+      <div class="sec">
+        <h3>À réviser <span>(${rev.length})</span></h3>
+        ${listOf(rev)}
+      </div>
+
+      <div class="btns">
+        ${toRedo.length
+          ? `<button class="btn" data-action="retry">Refaire les points à consolider et à réviser (${toRedo.length})</button>`
+          : `<p class="muted" style="margin:0">Tout est maîtrisé sur cet exercice.</p>`}
+        <button class="btn ghost" data-action="restart">Recommencer tout le thème</button>
+        <button class="btn ghost" data-action="home">Changer d'exercice</button>
+      </div>
+    </div>`;
+}
+
+function renderList(){
+  const secs = ["wwi","ied","wwii"].map(th => {
+    const items = ITEMS.filter(i => i.th.includes(th)).slice().sort((a, b) => sortKey(a) - sortKey(b));
+    return `
+      <section class="sec">
+        <h3>${THEMES[th]} <span>(${items.length} dates)</span></h3>
+        ${items.map(i => `<div class="row"><div class="d">${esc(i.label)}</div><div class="e">${esc(i.ev)}</div></div>`).join("")}
+      </section>`;
+  }).join("");
+  return `
+    <h2>Liste des dates</h2>
+    <p class="lead">Toutes les dates des fiches, par thème et dans l'ordre chronologique. Une date peut apparaître dans deux thèmes.</p>
+    ${secs}`;
+}
+
+function render(){
+  const app = document.getElementById("app");
+  const tabs = document.querySelectorAll(".tab");
+  tabs.forEach(t => {
+    const isEx = t.dataset.action === "tab-ex";
+    t.setAttribute("aria-current", String((st.tab === "ex") === isEx));
+  });
+
+  if (st.tab === "list"){
+    app.innerHTML = renderList();
+    return;
+  }
+  let html = "";
+  if (st.view === "home") html = renderHome();
+  else if (st.view === "mode") html = renderMode();
+  else if (st.view === "quiz") html = renderQuiz();
+  else if (st.view === "summary") html = renderSummary();
+  app.innerHTML = html;
+
+  if (st.view === "quiz"){
+    const input = document.getElementById("ans");
+    const next = document.getElementById("next-btn");
+    if (st.answered){ if (next) next.focus(); }
+    else if (input) input.focus();
+  } else {
+    window.scrollTo(0, 0);
+  }
+}
+
+/* ============================================================
+   ÉVÉNEMENTS
+   ============================================================ */
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-action]");
+  if (!el) return;
+  const a = el.dataset.action;
+
+  if (a === "tab-ex"){ st.tab = "ex"; st.view = "home"; render(); return; }
+  if (a === "tab-list"){ st.tab = "list"; render(); return; }
+  if (a === "home"){ st.view = "home"; st.tab = "ex"; render(); return; }
+  if (a === "theme"){ st.theme = el.dataset.theme; st.view = "mode"; render(); return; }
+  if (a === "mode"){ startQuiz(st.theme, el.dataset.mode); return; }
+  if (a === "mode-back"){ st.view = "mode"; render(); return; }
+  if (a === "next"){
+    st.idx += 1;
+    st.answered = null;
+    st.view = st.idx >= st.qs.length ? "summary" : "quiz";
+    render();
+    return;
+  }
+  if (a === "retry"){
+    const redo = shuffle(st.results.filter(r => r.s < 1).map(r => r.q));
+    startQuiz(st.theme, st.mode, redo);
+    return;
+  }
+  if (a === "restart"){ startQuiz(st.theme, st.mode); return; }
+});
+
+document.addEventListener("submit", e => {
+  if (e.target.id !== "answer-form") return;
+  e.preventDefault();
+  if (st.answered) return;
+  const input = document.getElementById("ans");
+  const raw = input ? input.value : "";
+  const q = st.qs[st.idx];
+  const ev = evaluate(q, raw);
+  const s = Math.max(0, ev.s);
+  const feedback = makeFeedback(q, ev);
+  st.answered = {raw, s, feedback};
+  st.results.push({q, raw, s});
+  render();
+});
+
+/* Les zones de réponse et boutons ne doivent pas perdre le focus pendant la saisie */
+render();
+</script>
+</body>
+</html>
